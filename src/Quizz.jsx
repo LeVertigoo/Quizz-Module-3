@@ -4,14 +4,12 @@ const SUPABASE_URL = 'https://qglyfohuebgbuztjqaok.supabase.co'
 const SUPABASE_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnbHlmb2h1ZWJnYnV6dGpxYW9rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYyNTgxODQsImV4cCI6MjA5MTgzNDE4NH0.HKqxiTKQDV8zvfpTmE8RlDq_GsbwHATzfn1gyDkJLxQ'
 
-// Les options sont stockées avec la bonne réponse identifiée par `correct: true`
-// Le shuffle se fait au chargement pour chaque question
 const ALL_QUESTIONS = [
   {
     type: 'vf',
-    q: "Tu peux sauter quelques jours de routine d'engagement sans vraiment impacter tes résultats sur LinkedIn.",
+    q: "La routine d'engagement doit se faire tous les jours, week-end inclus.",
     opts: ['Vrai', 'Faux'], c: 1,
-    e: "Comme le sport, c'est la régularité quotidienne qui crée les résultats. Sauter des jours casse la dynamique — et l'algorithme le voit.",
+    e: "La routine se fait tous les jours en semaine, mais le week-end c'est repos. L'idée c'est d'ancrer une habitude quotidienne sur tes jours de travail, pas de te cramer 7 jours sur 7.",
   },
   {
     type: 'vf',
@@ -21,46 +19,46 @@ const ALL_QUESTIONS = [
   },
   {
     type: 'qcm',
-    q: "L'algorithme LinkedIn construit ton autorité thématique à partir de :",
+    q: "L'algorithme LinkedIn construit ton autorité thématique à partir de tes 1000 dernières interactions. Ces interactions incluent :",
     opts: [
-      { text: "Tes 100 dernières interactions — LinkedIn analyse uniquement ta dernière semaine d'activité", correct: false },
-      { text: "Tes 1000 dernières interactions — LinkedIn lit ta trajectoire complète pour comprendre qui tu es et vers qui te distribuer", correct: true },
-      { text: "Tes posts uniquement — seul le contenu que tu publies est pris en compte, pas tes interactions", correct: false },
-      { text: "Tes connexions — LinkedIn se base sur le profil de tes abonnés pour définir ton autorité", correct: false },
+      { text: "Uniquement tes posts et l'engagement qu'ils génèrent — seul ton contenu publié est pris en compte par l'IA", correct: false },
+      { text: "Ta routine d'engagement aussi — tout ce que tu fais sur la plateforme compte, pas seulement ce que tu publies", correct: true },
+      { text: "Seulement les interactions sur ton propre contenu — commentaires et likes reçus sur tes posts uniquement", correct: false },
+      { text: "Uniquement les connexions que tu acceptes — LinkedIn se base sur ton réseau pour définir ton autorité thématique", correct: false },
     ],
-    e: "LinkedIn lit tes 1000 dernières interactions pour comprendre qui tu es et vers qui te distribuer. C'est pour ça que la régularité de ta routine compte autant.",
+    e: "LinkedIn lit tout ce que tu fais — y compris ta routine d'engagement. C'est pour ça qu'interagir régulièrement sous les mêmes thématiques renforce ton autorité, même sans publier.",
   },
   {
     type: 'vf',
-    q: "La routine d'engagement ne sert qu'à gagner en visibilité — elle ne génère pas de clients directement.",
-    opts: ['Vrai', 'Faux'], c: 1,
-    e: "Un bon commentaire au bon endroit peut générer des visites de profil et des leads directement. C'est ce qui s'est passé avec Noely, qui a reçu des messages dès ses premières semaines de routine.",
+    q: "La routine d'engagement peut générer des leads même si tu n'as pas encore publié de contenu.",
+    opts: ['Vrai', 'Faux'], c: 0,
+    e: "C'est exactement ce qui s'est passé avec Noely. Avant même de commencer à poster, elle a mis les bons commentaires au bon endroit et a reçu des messages dès les premiers jours de routine.",
   },
   {
     type: 'qcm',
-    q: "Commenter sous le post d'un concurrent qui s'adresse à ta même cible peut te générer des leads parce que :",
+    q: "Si tu publies un post le lundi et que tu fais ta routine d'engagement uniquement le jeudi, que se passe-t-il entre les deux ?",
     opts: [
-      { text: "LinkedIn te recommande automatiquement à ses abonnés dès que tu interagis régulièrement avec son contenu", correct: false },
-      { text: "Sa communauté est potentiellement ta cible — un commentaire pertinent pousse les lecteurs à visiter ton profil", correct: true },
-      { text: "Ça augmente ta fréquence de publication perçue, ce qui améliore ta portée globale sur la plateforme", correct: false },
-      { text: "Tu apparais dans les suggestions d'abonnement des personnes qui suivent ton concurrent", correct: false },
+      { text: "Rien de grave — LinkedIn continue de distribuer ton contenu naturellement pendant toute la semaine sans interaction de ta part", correct: false },
+      { text: "Tu es absent pendant 3 jours — ta cible scrolle sans te voir, ni par ton contenu ni par tes interactions", correct: true },
+      { text: "L'algorithme met ton compte en pause automatiquement jusqu'à ta prochaine interaction", correct: false },
+      { text: "Ton post du lundi continue de gagner en portée grâce à l'élan de la publication initiale", correct: false },
     ],
-    e: "Si ton concurrent a la même cible que toi, sa communauté c'est potentiellement tes prospects. Un commentaire pertinent les pousse à cliquer sur ton profil — et c'est là que la magie opère.",
+    e: "Ta cible scrolle tous les jours. Si tu n'es présent ni par ton contenu ni par ta routine d'engagement, elle n'a aucun moyen de te voir pendant 3 jours. C'est autant de visibilité perdue.",
   },
   {
     type: 'vf',
-    q: "Tu dois faire ta routine d'engagement uniquement les jours où tu publies un post.",
-    opts: ['Vrai', 'Faux'], c: 1,
-    e: "La routine d'engagement se fait tous les jours, que tu publies ou pas. C'est justement ça qui te garde dans le radar de ta cible même les jours sans contenu.",
+    q: "Commenter sous le post d'un concurrent peut te permettre de capter une partie de sa notoriété si ton commentaire est plus pertinent que son post.",
+    opts: ['Vrai', 'Faux'], c: 0,
+    e: "Si tu apportes un point de vue plus fort ou contraire, les lecteurs qui partagent ta vision vont cliquer sur ton profil plutôt que sur celui qui a fait le post. C'est mécanique.",
   },
   {
     type: 'qcm',
     q: "Pourquoi bloquer un créneau fixe chaque jour pour sa routine d'engagement ?",
     opts: [
-      { text: "Pour maximiser la portée de tes posts — l'algo favorise les comptes qui interagissent juste avant de publier", correct: false },
-      { text: "Pour ancrer l'habitude et être régulier — un créneau fixe transforme la routine en automatisme et garantit la constance", correct: true },
-      { text: "Parce que l'algorithme favorise les interactions matinales — les commentaires du matin ont plus de poids que ceux du soir", correct: false },
-      { text: "Pour éviter une pénalité de fréquence — LinkedIn limite les interactions si elles ne sont pas réparties régulièrement", correct: false },
+      { text: "Parce que l'algorithme LinkedIn favorise les comptes qui interagissent à heure régulière — ça booste la portée de tes posts", correct: false },
+      { text: "Pour ancrer l'habitude — un créneau fixe transforme la routine en automatisme et garantit la régularité sur le long terme", correct: true },
+      { text: "Pour éviter la pénalité de fréquence — LinkedIn limite les interactions si elles ne sont pas distribuées régulièrement dans la journée", correct: false },
+      { text: "Pour maximiser la portée de tes posts du jour — interagir juste avant de publier améliore la distribution initiale", correct: false },
     ],
     e: "Un créneau fixe, c'est ce qui transforme la routine en automatisme. Thomas le fait chaque matin avec son café — 15-20 minutes et la journée peut commencer.",
   },
@@ -68,12 +66,12 @@ const ALL_QUESTIONS = [
     type: 'qcm',
     q: "Quelles sont les 4 thématiques de listes à construire en priorité dans sa routine d'engagement ?",
     opts: [
-      { text: "Concurrents, médias, influenceurs, clients — pour couvrir toutes les sources de visibilité disponibles", correct: false },
-      { text: "Concurrents, prestataires à audience similaire, top of mind, prospects — chaque liste a un objectif précis et complémentaire", correct: true },
-      { text: "Clients, partenaires, médias, top of mind — pour construire une présence autour de son réseau existant", correct: false },
-      { text: "Prospects, clients, concurrents, partenaires — pour mixer acquisition et fidélisation dans la même routine", correct: false },
+      { text: "Concurrents, médias, influenceurs et clients actifs — pour couvrir toutes les sources de visibilité disponibles sur LinkedIn", correct: false },
+      { text: "Concurrents, prestataires à audience similaire, top of mind et prospects — chaque liste a un objectif précis et complémentaire", correct: true },
+      { text: "Clients actuels, partenaires, médias et top of mind — pour construire une présence forte autour de son réseau existant", correct: false },
+      { text: "Prospects, clients actuels, concurrents directs et partenaires — pour mixer acquisition et fidélisation dans la même routine", correct: false },
     ],
-    e: "Concurrents pour voler de la notoriété, prestataires à audience similaire pour toucher ta cible indirectement, top of mind pour la visibilité, et prospects pour chauffer les contacts avant de les démarcher.",
+    e: "Concurrents pour capter leur notoriété, prestataires à audience similaire pour toucher ta cible indirectement, top of mind pour la visibilité, et prospects pour chauffer les contacts avant de les démarcher.",
   },
   {
     type: 'vf',
@@ -83,99 +81,59 @@ const ALL_QUESTIONS = [
   },
   {
     type: 'qcm',
-    q: "Quel niveau d'engagement minimum est recommandé pour qu'un profil vaille la peine d'être dans ta liste de visibilité ?",
+    q: "Quel niveau d'engagement minimum est recommandé pour qu'un profil vaille la peine d'être dans une liste de visibilité ?",
     opts: [
       { text: "Entre 0 et 15 likes par post — même avec peu d'engagement, la régularité de publication suffit pour justifier sa présence dans la liste", correct: false },
       { text: "Entre 15 et 30 likes par post minimum — en dessous, la portée est trop faible pour que ton commentaire soit vraiment vu", correct: true },
-      { text: "Plus de 100 likes par post obligatoirement — seuls les gros comptes garantissent une visibilité réelle sur tes commentaires", correct: false },
-      { text: "Le nombre de likes ne compte pas — seule la fréquence de publication et la thématique du profil sont des critères pertinents", correct: false },
+      { text: "Plus de 100 likes par post obligatoirement — seuls les très gros comptes garantissent une visibilité réelle sur tes commentaires", correct: false },
+      { text: "Le nombre de likes ne compte pas — seules la thématique et la fréquence de publication sont des critères pertinents", correct: false },
     ],
     e: "En dessous de 15-30 likes par post, la portée est trop faible pour que ton commentaire soit vraiment vu. Sauf si le profil est ultra qualifié et que son audience colle parfaitement à ta cible.",
   },
   {
     type: 'vf',
-    q: "Pour remplir ses listes, mieux vaut des profils qui publient régulièrement — au moins 2 à 3 fois par semaine.",
-    opts: ['Vrai', 'Faux'], c: 0,
-    e: "Des profils qui publient une fois par mois ne t'apportent rien. Tu veux des gens actifs pour avoir un roulement quotidien dans tes listes et toujours du contenu frais à commenter.",
+    q: "Chaque liste sur LinkHub.gg (MyFeedIn) peut contenir autant de profils que tu veux.",
+    opts: ['Vrai', 'Faux'], c: 1,
+    e: "Chaque liste est limitée à environ 27 profils. C'est pour ça qu'il vaut mieux créer plusieurs listes par thématique plutôt qu'une seule grande liste fourre-tout.",
   },
   {
     type: 'qcm',
-    q: "Quelle est la bonne approche avant d'envoyer un DM à un prospect que tu ne connais pas encore ?",
+    q: "Quel est le principal avantage de LinkHub.gg (MyFeedIn) pour ta routine d'engagement ?",
     opts: [
-      { text: "Envoyer directement une demande de connexion avec une note personnalisée — c'est la méthode la plus rapide pour entrer en contact", correct: false },
-      { text: "Commenter ses posts pendant quelques jours, puis le contacter en DM — tu n'es plus un inconnu et le taux de réponse est bien meilleur", correct: true },
-      { text: "Liker l'ensemble de ses posts récents puis envoyer un message automatisé — la combinaison like + message maximise la visibilité", correct: false },
-      { text: "Attendre qu'il interagisse avec ton contenu en premier — ça prouve qu'il est déjà intéressé et garantit une meilleure réception", correct: false },
+      { text: "Il publie tes posts automatiquement au meilleur moment — il analyse ton audience pour optimiser l'heure de diffusion idéale", correct: false },
+      { text: "Il organise tes listes et filtre automatiquement les posts de plus de 24h — pour une routine rapide sans scroll inutile", correct: true },
+      { text: "Il analyse tes statistiques LinkedIn en temps réel — tu peux suivre l'impact exact de chaque commentaire sur ta portée globale", correct: false },
+      { text: "Il génère automatiquement des demandes de connexion ciblées selon les critères de ta cible idéale", correct: false },
     ],
-    e: "Commenter ses posts en amont te rend familier avant le premier contact. Quand tu envoies ton DM, tu n'es plus un inconnu — et parfois, c'est même lui qui vient vers toi en premier.",
+    e: "LinkHub.gg (MyFeedIn) te fait un zoom sur les posts récents et t'évite le scroll infini. Dès qu'un post dépasse 24h, il te dit de passer à la liste suivante — ce qui rend la routine rapide et efficace.",
   },
   {
     type: 'vf',
-    q: "Chaque liste de profils sur LinkHub.gg peut contenir autant de personnes que tu veux.",
+    q: "Commenter un post publié il y a plus de 24 heures peut encore t'apporter de la visibilité si le sujet est pertinent pour ta cible.",
     opts: ['Vrai', 'Faux'], c: 1,
-    e: "Chaque liste est limitée à environ 27 profils. C'est pour ça que Thomas crée plusieurs listes par thématique plutôt qu'une seule grande liste fourre-tout.",
-  },
-  {
-    type: 'qcm',
-    q: "Quel est le principal avantage de LinkHub.gg pour ta routine d'engagement ?",
-    opts: [
-      { text: "Il publie tes posts automatiquement au meilleur moment — il analyse ton audience pour optimiser l'heure de diffusion", correct: false },
-      { text: "Il organise tes listes et filtre automatiquement les posts de plus de 24h — ce qui rend la routine rapide et sans scroll inutile", correct: true },
-      { text: "Il analyse tes statistiques LinkedIn en temps réel — tu peux suivre l'impact de chaque commentaire sur ta portée globale", correct: false },
-      { text: "Il envoie des demandes de connexion automatiques selon les critères de ta cible — pour automatiser entièrement l'acquisition", correct: false },
-    ],
-    e: "LinkHub.gg te fait un zoom sur les posts récents et t'évite le scroll infini. Dès qu'un post dépasse 24h, il te dit de passer à la liste suivante — ce qui rend la routine rapide et efficace.",
-  },
-  {
-    type: 'vf',
-    q: "Commenter un post publié il y a plus de 24 heures peut encore t'apporter de la visibilité.",
-    opts: ['Vrai', 'Faux'], c: 1,
-    e: "Un post de plus de 24h n'a plus de portée algorithmique. Ton commentaire ne sera vu par presque personne — c'est du temps perdu. Passe au suivant.",
+    e: "Un post de plus de 24h n'a plus de portée algorithmique. Ton commentaire ne sera vu par presque personne — la pertinence du sujet ne change rien à ça. Passe au suivant.",
   },
   {
     type: 'qcm',
     q: "Parmi ces commentaires, lequel apporte vraiment quelque chose ?",
     opts: [
-      { text: "Super post, totalement d'accord avec tout ce que tu dis — continue comme ça !", correct: false },
-      { text: "Merci pour le partage, c'est vraiment très inspirant et pertinent pour ma situation actuelle.", correct: false },
-      { text: "Je nuancerai sur ce point : j'ai vécu l'inverse chez mes clients. Voici ce que j'ai observé concrètement...", correct: true },
-      { text: "Intéressant. Je n'avais pas envisagé les choses sous cet angle-là, merci pour cette perspective.", correct: false },
+      { text: "Super post, totalement d'accord avec toi sur tous ces points — continue comme ça, c'est vraiment utile !", correct: false },
+      { text: "Merci pour le partage, c'est vraiment très inspirant et ça tombe parfaitement bien pour ma situation actuelle.", correct: false },
+      { text: "Je nuancerai sur ce point : j'ai vécu l'inverse chez mes clients. Voici ce que j'observe concrètement dans ma pratique...", correct: true },
+      { text: "Intéressant, je n'avais pas envisagé les choses sous cet angle-là. Ça donne vraiment matière à réflexion.", correct: false },
     ],
-    e: "Un commentaire qui apporte un point de vue, une expérience ou un contre-argument pousse les gens à cliquer sur ton profil. Les 3 autres ne t'apportent ni visibilité ni crédibilité.",
-  },
-  {
-    type: 'vf',
-    q: "Un commentaire vide comme 'Super post !' vaut mieux que pas de commentaire du tout.",
-    opts: ['Vrai', 'Faux'], c: 1,
-    e: "Un commentaire vide ne t'apporte aucune visibilité et l'algorithme le détecte comme un signal faible. Si t'as rien à dire sur un post, passe au suivant — c'est exactement ce que fait Thomas.",
+    e: "Un commentaire qui apporte un point de vue, une expérience concrète ou un contre-argument pousse les gens à cliquer sur ton profil. Les 3 autres ne t'apportent ni visibilité ni crédibilité.",
   },
   {
     type: 'qcm',
-    q: "Pourquoi est-il recommandé de faire ses premiers commentaires manuellement avant de laisser l'IA de LinkHub.gg prendre le relais ?",
+    q: "Pourquoi est-il recommandé de faire ses premiers commentaires manuellement avant de laisser l'IA de LinkHub.gg (MyFeedIn) prendre le relais ?",
     opts: [
-      { text: "Parce que l'IA de LinkHub.gg ne fonctionne pas correctement au démarrage — elle a besoin d'une période de calibration technique", correct: false },
-      { text: "Parce que l'IA apprend de tes propres commentaires pour reproduire ton ton de voix — sans base, elle génère des commentaires génériques", correct: true },
-      { text: "Parce que LinkedIn pénalise les commentaires générés par IA — les publier manuellement au départ évite une restriction de compte", correct: false },
-      { text: "Pour respecter les CGU de LinkedIn — la plateforme interdit l'automatisation des commentaires dans ses conditions d'utilisation", correct: false },
+      { text: "Parce que LinkedIn pénalise les commentaires générés par IA dès le départ — commencer manuellement évite une restriction de compte", correct: false },
+      { text: "Parce que l'IA s'entraîne sur tes propres commentaires pour reproduire ton ton de voix — sans base solide, elle génère du générique", correct: true },
+      { text: "Parce que l'IA de LinkHub.gg (MyFeedIn) ne fonctionne pas correctement au lancement — elle a besoin d'une période de calibration technique", correct: false },
+      { text: "Pour respecter les CGU de LinkedIn qui imposent une période manuelle avant toute automatisation des interactions", correct: false },
     ],
-    e: "L'IA de LinkHub.gg s'entraîne sur tes commentaires existants. Si tu commences par des commentaires manuels avec ta vraie patte, l'IA va s'en approcher beaucoup mieux ensuite.",
-  },
-  {
-    type: 'vf',
-    q: "Donner un avis contraire au créateur du post dans les commentaires nuit à ta réputation.",
-    opts: ['Vrai', 'Faux'], c: 1,
-    e: "Au contraire — aller à l'encontre d'une idée avec des arguments, c'est ce qui te démarque. Les gens qui pensent comme toi vont cliquer sur ton profil plutôt que sur celui qui a fait le post.",
-  },
-  {
-    type: 'qcm',
-    q: "Pour construire ta liste 'audience similaire', quelle est la méthode recommandée ?",
-    opts: [
-      { text: "Chercher des profils au hasard dans ta niche via la barre de recherche LinkedIn et les ajouter sans critère particulier", correct: false },
-      { text: "Regarder avec quels créateurs tes clients existants interagissent — ça révèle les thématiques qu'ils suivent vraiment", correct: true },
-      { text: "Copier directement les listes de tes concurrents — si ça marche pour eux, ça marchera probablement pour toi aussi", correct: false },
-      { text: "Utiliser uniquement la barre de recherche LinkedIn avec des mots-clés liés à ta niche pour trouver des profils pertinents", correct: false },
-    ],
-    e: "Tes clients actuels te donnent la meilleure info : regarde avec qui ils interagissent, identifie les thématiques récurrentes, et construis tes listes autour de ça.",
+    e: "L'IA de LinkHub.gg (MyFeedIn) s'entraîne sur tes commentaires existants. Si tu commences par des commentaires manuels avec ta vraie patte, l'IA va s'en approcher beaucoup mieux ensuite.",
   },
 ]
 
@@ -188,7 +146,6 @@ function shuffle(arr) {
   return a
 }
 
-// Pour les QCM : shuffler les options et garder trace de la bonne réponse
 function prepareQuestions(questions) {
   return shuffle(questions).map(q => {
     if (q.type === 'vf') return q
@@ -204,7 +161,7 @@ function prepareQuestions(questions) {
 
 function getScoreMsg(score, total) {
   const p = score / total
-  if (p >= 0.85) return "Carton plein ! Tu as parfaitement assimilé les mécaniques de la routine — t'as plus qu'à la mettre en place."
+  if (p >= 0.85) return "Carton plein ! Tu as parfaitement assimilé les mécaniques de la routine d'engagement — t'as plus qu'à la mettre en place."
   if (p >= 0.60) return "Bien joué ! Les bases sont là, mais quelques points méritent d'être revus avant de te lancer."
   return "Les fondations de la routine sont à consolider — c'est exactement ce qu'on va travailler ensemble."
 }
@@ -305,12 +262,12 @@ function HomeScreen({ onStart }) {
   const [email, setEmail] = useState('')
   return (
     <>
-      <span className="btag">Quiz Module 2</span>
-      <h1>Tu sais vraiment comment fonctionne la routine d'engagement ?</h1>
-      <p className="sub">20 questions pour valider tes bases avant de te lancer.</p>
+      <span className="btag">Quiz Module 3</span>
+      <h1>Tu sais vraiment comment construire et utiliser ta routine d'engagement ?</h1>
+      <p className="sub">15 questions pour valider tes bases avant de te lancer.</p>
       <div className="fg">
-        <label>Ton prénom <span style={{ color: '#ef4444' }}>*</span></label>
-        <input type="text" placeholder="Ex : Thomas" value={name} onChange={e => setName(e.target.value)} />
+        <label>Ton prénom et nom <span style={{ color: '#ef4444' }}>*</span></label>
+        <input type="text" placeholder="Ex : Thomas Fournier" value={name} onChange={e => setName(e.target.value)} />
       </div>
       <div className="fg">
         <label>Ton email <span style={{ color: '#718096', fontWeight: 400 }}>(optionnel)</span></label>
